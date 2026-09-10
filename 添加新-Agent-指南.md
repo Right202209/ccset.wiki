@@ -2,7 +2,7 @@
 
 本指南从“添加第二个”的经验写就，并随第三个更新：opencode 用了 `src/agents/opencode/` 下九个文件 + `src/registry.ts` 一行 + 一个验证夹具；Codex 用了十个文件和同样的一行，但还需要一个新编解码器；那是另一种改动，见文末。
 
-动手前先读 [CONTEXT.md](../CONTEXT.md) 的词汇（Screen、Frame、Agent、Provider）与 [CONTRIBUTING.md](../CONTRIBUTING.md) 的验收门槛。完整英文原文见 [docs/adding-an-agent.md](../docs/adding-an-agent.md)。
+动手前先读 [CONTEXT.md](https://github.com/Right202209/ccset/blob/master/CONTEXT.md) 的词汇（Screen、Frame、Agent、Provider）与 [CONTRIBUTING.md](https://github.com/Right202209/ccset/blob/master/CONTRIBUTING.md) 的验收门槛。完整英文原文见 [docs/adding-an-agent.md](https://github.com/Right202209/ccset/blob/master/docs/adding-an-agent.md)。
 
 ## 你实际在构建什么
 
@@ -10,7 +10,7 @@
 
 ## 两文件规则
 
-PRD §2.2 准则 5：添加一个 Agent 恰好触碰两个文件，即你的模块和 `src/registry.ts`。这是可强制执行的，不是愿景。若你需要改 `src/` 下其他任何东西，必是以下之一：
+PRD §2.2 准则 5：添加一个 Agent 恰好触碰两个文件，即你的模块和 `src/registry.ts`。这是可强制执行的约束。若你需要改 `src/` 下其他任何东西，必是以下之一：
 
 - 你需要一个字符串 → 放进自己的 `messages.ts`，不要进 `src/i18n/en.ts`。
 - 你需要一个路径助手 → 放进自己模块的 `paths.ts`。`src/core/paths.ts` 只有 `resolveHome`、`backupsDirFor`、`listNamedFiles`（命名规则作为回调传入）。
@@ -103,7 +103,7 @@ export const AGENTS: Agent[] = [claudeCode, opencode, yourAgent]
 
 再走查你的每一屏，确认每条字符串都解析了。`t()` 未命中返回键本身，`messages.ts` 里的拼写错误会直接画给用户而不是抛错。`verify-codex-auth.ts` 有现成的走查：运行每个动作、下钻列表项（只 `run()`，永不 `confirm()`/`submit()`，那些是写入），断言绘制的字符串不是未解析键，且每个 `labelKey`、`helpKey`、`detailKey`、选项标签都存在。夹具里要 import `src/registry.js`：`registerMessages` 是该模块的加载时副作用，缺了它你的整个目录都显示缺失。
 
-最后把实际运行的东西记进 [Important Documentation.md](../Important%20Documentation.md)：本地构建通过不是平台门的证据。
+最后把实际运行的东西记进 [Important Documentation.md](https://github.com/Right202209/ccset/blob/master/Important%20Documentation.md)：本地构建通过不是平台门的证据。
 
 ## 若你的代理配置不是 JSON
 

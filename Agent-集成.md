@@ -47,7 +47,7 @@ Provider 发现：`~/.claude/` 下除 `settings.json` 外的每个 `settings.<�
 
 1. `provider.<id>.models` 按键合并。磁盘上已有的模型 id 原样保留、新 id 添加为 `{}`、列表中删掉的 id 删除；整体写回会丢弃每模型的独立设置。这需要当前磁盘状态，`emitProvider(values, base)` 是全仓库唯一带基座参数的 emit。
 2. `autoupdate` 写成真 JSON 布尔。表单领域是字符串，`"false"` 会读成真值。
-3. `opencode.jsonc` 永不写入。opencode 也加载它且 schema 允许注释，注释无法在 `JSON.parse` 往返中存活；Status 报告该文件并警告保存的可能不是 opencode 实际读取的配置。哪个文件生效是未验证项 U6。
+3. `opencode.jsonc` 永不写入。opencode 也加载它且 schema 允许注释，注释无法在 `JSON.parse` 往返中存活；Status 报告该文件并警告保存的可能不是 opencode 实际读取的配置。哪个文件生效是未验证项 U6，弄清之前不要依赖写入结果。
 
 全局托管键：`model`、`small_model`、`share`、`autoupdate`、`username`、`disabled_providers`。Provider 块托管键：`name`、`npm`、`options.baseURL`、`options.apiKey`、`options.timeout`、`models`。
 
