@@ -26,29 +26,29 @@ npx @droite/ccset
 
 ### 用户篇
 
-- [项目概述](Overview.md) —— ccset 解决什么问题，产品定位，设计目标，治理与支持边界
-- [安装与快速开始](Getting-Started.md) —— 运行方式、命令行参数、环境变量、退出码、按键操作
-- [功能一览](Features.md) —— 三个代理各自的菜单功能、触碰的文件、特殊行为与限制
+- [项目概述](项目概述.md#项目概述) —— ccset 解决什么问题，产品定位，设计目标，治理与支持边界
+- [安装与快速开始](安装与快速开始.md#安装与快速开始) —— 运行方式、命令行参数、环境变量、退出码、按键操作
+- [功能一览](功能一览.md#功能一览) —— 三个代理各自的菜单功能、触碰的文件、特殊行为与限制
 
 ### 架构篇
 
-- [架构总览](Architecture.md) —— 三层架构、`types.ts` 数据契约、静态注册表、编解码器（Codec）缝隙、ADR 决策记录
-- [核心模块（src/core）](Core-Modules.md) —— 原子写入、清单合并、备份、掩码、校验、错误分类等与代理无关的安全基础设施
-- [TOML 编解码器](TOML-Codec.md) —— 面向 Codex `config.toml` 的保格式原位编辑器（`src/core/toml/`）
-- [Agent 集成](Agent-Integrations.md) —— Claude Code、opencode、Codex CLI 三个集成模块的文件布局、托管键与加载保证
-- [用户界面层（src/ui）](UI-Layer.md) —— 导航栈、五种屏幕视图、视口窗口化、终端能力（字形与折叠）
-- [国际化（src/i18n）](Internationalization.md) —— `t()` 机制、代理字符串随模块分发、zh-Hans 目录、键回退链
+- [架构总览](架构总览.md#架构总览) —— 三层架构、`types.ts` 数据契约、静态注册表、编解码器（Codec）缝隙、ADR 决策记录
+- [核心模块（src/core）](核心模块.md#核心模块srccore) —— 原子写入、清单合并、备份、掩码、校验、错误分类等与代理无关的安全基础设施
+- [TOML 编解码器](TOML-编解码器.md#toml-编解码器srccoretoml) —— 面向 Codex `config.toml` 的保格式原位编辑器（`src/core/toml/`）
+- [Agent 集成](Agent-集成.md#agent-集成srcagents) —— Claude Code、opencode、Codex CLI 三个集成模块的文件布局、托管键与加载保证
+- [用户界面层（src/ui）](用户界面层.md#用户界面层srcui) —— 导航栈、五种屏幕视图、视口窗口化、终端能力（字形与折叠）
+- [国际化（src/i18n）](国际化.md#国际化srci18n) —— `t()` 机制、代理字符串随模块分发、zh-Hans 目录、键回退链
 
 ### 安全篇
 
-- [安全模型](Security.md) —— 令牌掩码、0600 权限、原子写、备份中残留的旧令牌、测试连接的选择性发送
-- [数据安全不变量与错误处理](Invariants-and-Errors.md) —— 八条不可破坏的产品保证、错误分类、退出码、界面内错误恢复
+- [安全模型](安全模型.md#安全模型) —— 令牌掩码、0600 权限、原子写、备份中残留的旧令牌、测试连接的选择性发送
+- [数据安全不变量与错误处理](数据安全不变量与错误处理.md#数据安全不变量与错误处理) —— 八条不可破坏的产品保证、错误分类、退出码、界面内错误恢复
 
 ### 开发者篇
 
-- [开发与验证](Development.md) —— 构建命令、13 个 `verify:*` 验证夹具、代码质量门、CI 矩阵、文档地图
-- [添加新 Agent 指南](Adding-an-Agent.md) —— “恰好两个文件”规则、九文件布局、易错点、验证夹具要求
-- [术语表](Glossary.md) —— Screen / Frame / Agent / Provider / Managed key 等项目词汇及其禁用同义词
+- [开发与验证](开发与验证.md#开发与验证) —— 构建命令、13 个 `verify:*` 验证夹具、代码质量门、CI 矩阵、文档地图
+- [添加新 Agent 指南](添加新-Agent-指南.md#添加新-agent-指南) —— “恰好两个文件”规则、九文件布局、易错点、验证夹具要求
+- [术语表](术语表.md#术语表) —— Screen / Frame / Agent / Provider / Managed key 等项目词汇及其禁用同义词
 
 ## 相关文档（仓库内）
 
@@ -57,7 +57,7 @@ npx @droite/ccset
 | `README.md` / `README.zh-CN.md` | 面向用户的行为说明 |
 | `PRD.md` | 产品需求规格说明书，代码注释按节引用（如 `PRD 4.3`） |
 | `Important Documentation.md` | 验证登记簿：所有需要实际运行才能确认的检查及其结果 |
-| `CONTEXT.md` | 术语表（本 Wiki [术语表](Glossary.md)页的中文对照基础） |
+| `CONTEXT.md` | 术语表（本 Wiki [术语表](术语表.md#术语表)页的中文对照基础） |
 | `docs/adr/` | 已接受的架构决策记录 |
 | `docs/adding-an-agent.md` | 添加新 Agent 的完整指南 |
 | `CONTRIBUTING.md` / `SUPPORT.md` / `SECURITY.md` | 贡献、支持与安全政策 |

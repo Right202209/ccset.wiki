@@ -12,7 +12,7 @@ interface Agent {
 }
 ```
 
-通用文件形态（完整指南见[添加新 Agent](Adding-an-Agent.md)）：`index.ts`(Agent 对象)、`manifest.ts`(**纯数据**，全部托管键声明一次)、`constants.ts`、`paths.ts`、`global.ts` / `providers.ts`(`seed*` 磁盘→表单、`emit*` 表单→写入、`save*`)、`status.ts`(只读)、`actions.ts`(组装菜单)、`messages.ts`(字符串)。
+通用文件形态（完整指南见[添加新 Agent](添加新-Agent-指南.md)）：`index.ts`(Agent 对象)、`manifest.ts`(**纯数据**，全部托管键声明一次)、`constants.ts`、`paths.ts`、`global.ts` / `providers.ts`(`seed*` 磁盘→表单、`emit*` 表单→写入、`save*`)、`status.ts`(只读)、`actions.ts`(组装菜单)、`messages.ts`(字符串)。
 
 检测一律**只看文件系统**:shell 出去跑 `claude --version` 之类是跨平台隐患，而且 ccset 应该能在代理从未运行过时就配置它；目录不存在也不是隐藏菜单的理由。
 
@@ -84,6 +84,6 @@ export const AGENTS: Agent[] = [claudeCode, opencode, codex]
 for (const agent of AGENTS) registerMessages(agent.messages)
 ```
 
-代理的 `messages` 按 locale 分组、键以代理 id 命名空间（`codex.field.adoptName`）；注册表合并时**遇重复键抛错**，所以不可能静默重定义 shell 文本。每个代理要同时提供 `en` 与 `zh-Hans` 两套，`verify:i18n-zh` 会逐键比对（见[国际化](Internationalization.md)）。
+代理的 `messages` 按 locale 分组、键以代理 id 命名空间（`codex.field.adoptName`）；注册表合并时**遇重复键抛错**，所以不可能静默重定义 shell 文本。每个代理要同时提供 `en` 与 `zh-Hans` 两套，`verify:i18n-zh` 会逐键比对（见[国际化](国际化.md)）。
 
-相关页面：[架构总览](Architecture.md) · [核心模块](Core-Modules.md) · [TOML 编解码器](TOML-Codec.md) · [功能一览](Features.md)
+相关页面：[架构总览](架构总览.md) · [核心模块](核心模块.md) · [TOML 编解码器](TOML-编解码器.md) · [功能一览](功能一览.md)

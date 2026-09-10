@@ -38,4 +38,4 @@ TOML 携带三样 JSON 没有的东西：**注释、空行、作者选择的键�
 
 若你的代理配置不是 JSON，这属于**核心层改动**，不受“恰好两个文件”规则约束。需要提供：读取器（产出 `JsonObject`，让代理与 Status 永远不认识格式）、独立于读取器的严格检查器、以及应用 `ManagedWrite[]` 的写入器。**保证活在写入器里**：凡解析会丢弃的东西（注释、空行、键序、对齐），重建文档就会删掉，“未托管键存活”第一次保存就会变假。动手前先用一份“空写入列表下逐字节不变”的语料证明往返保真——`docs/adding-an-agent.md` 末节即此指南。
 
-相关页面：[核心模块](Core-Modules.md) · [Agent 集成 · Codex](Agent-Integrations.md) · [数据安全不变量](Invariants-and-Errors.md)
+相关页面：[核心模块](核心模块.md) · [Agent 集成 · Codex](Agent-集成.md#codex--第三个代理首个非-json) · [数据安全不变量](数据安全不变量与错误处理.md)

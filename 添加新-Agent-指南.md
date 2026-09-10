@@ -119,6 +119,6 @@ export const AGENTS: Agent[] = [claudeCode, opencode, yourAgent]
 
 `ConfigParseError` 是保存流程捕获的基类；为你的格式派生子类并带上自己的 `messageKey`/`titleKey`，让用户被告知文件没能成为**哪种**格式，而不是把 TOML 说成坏 JSON。
 
-详细机制见 [TOML 编解码器](TOML-Codec.md)。
+详细机制见 [TOML 编解码器](TOML-编解码器.md)。
 
-相关页面：[架构总览](Architecture.md) · [Agent 集成](Agent-Integrations.md) · [开发与验证](Development.md)
+相关页面：[架构总览](架构总览.md) · [Agent 集成](Agent-集成.md) · [开发与验证](开发与验证.md)
