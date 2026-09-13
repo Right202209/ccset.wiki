@@ -13,7 +13,7 @@ TOML 携带三样 JSON 没有的东西：注释、空行、作者选择的键序
 
 读取是独立且刻意有损的：offset date-time、`inf` 等没有 JSON 等价物，就按原文文本保留。ccset 不管理它们，写入器也绝不碰自己没写过的东西。
 
-为什么不用 npm 包：当时唯一一个能保格式修补 TOML 的 JavaScript 包 2022 年后未再发布、周下载量只有几百，不足以承载“用户手写配置必存活”的保证。扫描器就是这个决定的代价，且规模有界：ccset 只写标量，写入器很小，扫描器由一批“空写入列表下必须逐字节不变”的语料夹具守护（`verify:codex` 对 13 份文档做往返校验）。
+为什么不用 npm 包：当时唯一一个能保格式修补 TOML 的 JavaScript 包 2022 年后未再发布、周下载量只有几百，不足以承载“用户手写配置必存活”的保证。扫描器就是这个决定的代价，且规模有界：ccset 只写标量，写入器很小，扫描器由一批“空写入列表下必须逐字节不变”的语料夹具守护（`verify:codex` 对语料逐份做往返校验）。
 
 ## 六个文件
 
@@ -29,13 +29,13 @@ TOML 携带三样 JSON 没有的东西：注释、空行、作者选择的键序
 
 ## 接入方式
 
-`src/core/config-file.ts` 按 `ConfigFile.codec` 分派：
+`src/core/config-file.ts` 按 `ConfigFile.codec` 分派（`json` | `jsonc` | `toml`）：
 
-- `readConfigFile`：JSON → `parseJsonObject`；TOML → `findTomlProblem`（严格检查，失败抛 `TomlParseError`）+ `readTomlObject`。返回的 `LoadedConfig` 携带 `raw` 原文，这是它独立于 `json-file.ts` 存在的理由。
-- `writeConfigFile`：TOML → `applyTomlWrites(base.raw, writes)`（编辑原文）；JSON → 从解析对象重建。产物统一经 `writeTextAtomic` 原子落盘（0600）。
+- `readConfigFile`：JSON → `parseJsonObject`；TOML → `findTomlProblem`（严格检查，失败抛 `TomlParseError`）+ `readTomlObject`；JSONC → `jsonc-parser` 的语法树 + ccset 自家的严格检查。返回的 `LoadedConfig` 携带 `raw` 原文，这是它独立于 `json-file.ts` 存在的理由。
+- `writeConfigFile`：TOML → `applyTomlWrites(base.raw, writes)`（编辑原文）；JSONC 同理用自家编辑器（ADR 0004：解析借 npm，编辑自研）；JSON → 从解析对象重建。产物统一经 `writeTextAtomic` 原子落盘（0600）。
 
 ## 对“添加代理”的意义
 
-若你的代理配置不是 JSON，这属于核心层改动，不受“恰好两个文件”规则约束。需要提供：读取器（产出 `JsonObject`，让代理与 Status 永远不认识格式）、独立于读取器的严格检查器、以及应用 `ManagedWrite[]` 的写入器。保证活在写入器里：凡解析会丢弃的东西（注释、空行、键序、对齐），重建文档就会删掉，“未托管键存活”第一次保存就会变假。动手前先用一份“空写入列表下逐字节不变”的语料证明往返保真，`docs/adding-an-agent.md` 末节即此指南。
+JSON、JSONC、TOML 三种编解码器已经就位，匹配目标格式时直接复用它们的读取器、严格检查器与编辑器。只有目标格式需要**新的**编解码器时，才属于核心层改动，不受“模块 + 注册表条目”边界约束。需要提供：读取器（产出 `JsonObject`，让代理与 Status 永远不认识格式）、独立于读取器的严格检查器、以及应用 `ManagedWrite[]` 的写入器。保证活在写入器里：凡解析会丢弃的东西（注释、空行、键序、对齐），重建文档就会删掉，“未托管键存活”第一次保存就会变假。动手前先用一份“空写入列表下逐字节不变”的语料证明往返保真，`docs/adding-an-agent.md` 末节即此指南。
 
 相关页面：[核心模块](核心模块.md) · [Agent 集成 · Codex](Agent-集成.md#codex第三个代理首个非-json) · [数据安全不变量](数据安全不变量与错误处理.md)

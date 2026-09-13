@@ -20,19 +20,19 @@ npx @droite/ccset
 | 运行环境 | Node.js 18 及以上 |
 | 平台 | macOS、Linux 为受支持平台；Windows 为尽力而为（best-effort） |
 | 许可证 | MIT |
-| 交互模式 | 仅交互式 TUI；非 TTY 环境下打印说明并以退出码 2 退出 |
+| 交互模式 | 默认交互式 TUI；非 TTY 环境下打印说明并以退出码 2 退出。`ccset --agent <id> <command>` 提供非交互命令（默认一行式报告，`--json` 输出 JSON 信封） |
 
 ## Wiki 目录
 
 ### 用户篇
 
 - [项目概述](https://github.com/Right202209/ccset/wiki/项目概述)：ccset 解决什么问题，产品定位，设计目标，治理与支持边界
-- [安装与快速开始](https://github.com/Right202209/ccset/wiki/安装与快速开始)：运行方式、命令行参数、环境变量、退出码、按键操作
-- [功能一览](https://github.com/Right202209/ccset/wiki/功能一览)：三个代理各自的菜单功能、触碰的文件、特殊行为与限制
+- [安装与快速开始](https://github.com/Right202209/ccset/wiki/安装与快速开始)：运行方式、命令行、非交互命令、环境变量、退出码、按键操作
+- [功能一览](https://github.com/Right202209/ccset/wiki/功能一览)：三个代理各自的菜单功能、非交互命令、触碰的文件、特殊行为与限制
 
 ### 架构篇
 
-- [架构总览](https://github.com/Right202209/ccset/wiki/架构总览)：三层架构、`types.ts` 数据契约、静态注册表、编解码器（Codec）缝隙、ADR 决策记录
+- [架构总览](https://github.com/Right202209/ccset/wiki/架构总览)：三层架构与命令缝隙、`types.ts` 数据契约、静态注册表、编解码器（Codec）缝隙、ADR 决策记录
 - [核心模块（src/core）](https://github.com/Right202209/ccset/wiki/核心模块)：原子写入、清单合并、备份、掩码、校验、错误分类等与代理无关的安全基础设施
 - [TOML 编解码器](https://github.com/Right202209/ccset/wiki/TOML-编解码器)：面向 Codex `config.toml` 的保格式原位编辑器（`src/core/toml/`）
 - [Agent 集成](https://github.com/Right202209/ccset/wiki/Agent-集成)：Claude Code、opencode、Codex CLI 三个集成模块的文件布局、托管键与加载保证
@@ -46,18 +46,20 @@ npx @droite/ccset
 
 ### 开发者篇
 
-- [开发与验证](https://github.com/Right202209/ccset/wiki/开发与验证)：构建命令、13 个 `verify:*` 验证夹具、代码质量门、CI 矩阵、文档地图
-- [添加新 Agent 指南](https://github.com/Right202209/ccset/wiki/添加新-Agent-指南)：“恰好两个文件”规则、九文件布局、易错点、验证夹具要求
+- [开发与验证](https://github.com/Right202209/ccset/wiki/开发与验证)：构建命令、全部 `verify:*` 验证夹具与 `npm test` 串行链、代码质量门、CI 矩阵、文档地图
+- [添加新 Agent 指南](https://github.com/Right202209/ccset/wiki/添加新-Agent-指南)：扩展边界（模块 + 注册表条目）、模块布局、易错点、验证夹具要求；配套的编码助手工作流程见仓库 `docs/agents/add-agent-workflow.md`
 - [术语表](https://github.com/Right202209/ccset/wiki/术语表)：Screen / Frame / Agent / Provider / Managed key 等项目词汇及其禁用同义词
 
 ## 相关文档（仓库内）
 
 | 文档 | 作用 |
 | --- | --- |
+| `AGENTS.md` | 贡献者与编码助手的共享工作流（`CLAUDE.md` 指向它） |
 | `README.md` / `README.zh-CN.md` | 面向用户的行为说明 |
 | `PRD.md` | 产品需求规格说明书，代码注释按节引用（如 `PRD 4.3`） |
 | `Important Documentation.md` | 验证登记簿：所有需要实际运行才能确认的检查及其结果 |
 | `CONTEXT.md` | 术语表（本 Wiki [术语表](https://github.com/Right202209/ccset/wiki/术语表)页的中文对照基础） |
+| `docs/architecture.md` / `docs/verification.md` | 运行时边界与理由；按变更范围选择验证检查的指南 |
 | `docs/adr/` | 已接受的架构决策记录 |
-| `docs/adding-an-agent.md` | 添加新 Agent 的完整指南 |
+| `docs/adding-an-agent.md` / `docs/agents/add-agent-workflow.md` | 添加新 Agent 的完整指南与编码助手工作流程 |
 | `CONTRIBUTING.md` / `SUPPORT.md` / `SECURITY.md` | 贡献、支持与安全政策 |
